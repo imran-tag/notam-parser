@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: notam-parser
+
+server:
+  port: 8081
+
+# FAA NOTAM Search API — no key required for read-only access
+notam:
+  faa:
+    base-url: https://api.faa.gov/notamSearch/api
+    page-size: 50
+
+# Expose health and info actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: NOTAM Parser
+    description: Fetches and parses aviation NOTAMs from the FAA NOTAM API
+    version: 0.0.1
+
+logging:
+  level:
+    com.example.notamparser: DEBUG
